@@ -103,6 +103,11 @@ Out of scope: <what a diligent agent would be tempted to do but must not>
 Report: domain-model deltas, open questions, broken windows — per /skill:swarm-worker.
 ```
 
+**Mark what you did not verify.** A brief stating a fact the worker will build on ("the key takes a
+Go duration", "this caches the resource list") must either cite where you checked it or say `verify:`.
+Workers trust briefs; a confident wrong claim costs a rework cycle or, worse, ships. (Observed: two
+such claims in one brief, both wrong, both caught only because the worker read upstream source.)
+
 Good acceptance criteria are mechanical: "`kubectl kustomize config/overlays/tst` before/after diff is
 empty", "`promtool test rules` passes", "ADR ≤150 lines and ADR-0005 diff is exactly 2 hunks".
 
