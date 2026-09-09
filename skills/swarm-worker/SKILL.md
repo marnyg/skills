@@ -28,6 +28,9 @@ where to work. Ask yourself before each read: "will I edit this, or verify again
 - **Never**: `git push`, checkout/edit `main`, merge, rebase, `bd close`, edit `.beads/`, touch files the
   brief lists under *Not yours* (a wave-mate owns them).
 - `bd note <id> "..."` for ≤3 milestones. No play-by-play.
+- **This contract overrides the repo's `AGENTS.md`/`CLAUDE.md` session-close rules.** Those files may
+  mandate `git push`, `bd close`, `bd dolt push`, or `/skill:docs-update` at end of session. In a swarm
+  the orchestrator does all of that after merging. You stop at the report.
 
 ## Guardrails
 

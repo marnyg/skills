@@ -22,7 +22,8 @@ ls /tmp/swarm/plan.md /tmp/swarm/*.task.md   # no plan → /skill:swarm-prep fir
 git status --short                       # main must be clean
 ```
 
-Read `plan.md`. Skim each brief for the three things prep gets wrong: steps instead of outcome, missing
+Read `plan.md`. If a brief file is missing but the bead carries `acceptance` + `design` (prep stored the
+contract there), regenerate the brief from `bd show <id>`. Skim each brief for the three things prep gets wrong: steps instead of outcome, missing
 *Not yours*, acceptance criteria that are not commands. Fix the brief file, not the worker. Then present
 the wave table + exclusions and get the user's **go** (agent kind, stale-state removal).
 
@@ -81,9 +82,11 @@ Poll every few minutes with cheap commands — the state listing above, `ls /tmp
 
 ## 4. Merge (orchestrator only, per DONE)
 
+Trust nothing in the report until you have re-run it:
+
 ```bash
 cat /tmp/swarm/<name>.md                                   # report first
-git log --oneline main..swarm/<name>; git diff --stat main...swarm/<name>
+git log --oneline main..swarm/<name>; git diff --stat main...swarm/<name>   # diff must stay inside the write-set
 <rerun the brief's acceptance command yourself>
 git merge --no-ff swarm/<name> -m "merge swarm/<name>: <bead-id> <short title>"
 bd note <bead-id> "<name> merged $(git rev-parse --short HEAD); report /tmp/swarm/<name>.md. Awaiting user close."

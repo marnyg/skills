@@ -40,7 +40,13 @@ Drop `[epic]` rows — they are containers. For every remaining leaf: `bd show <
 | all deps closed | `blocked`, or depends on open beads |
 | bounded (one session, <~2h of agent work) | vague or a spike whose output is a conversation |
 
-Spikes *can* be swarmed if the deliverable is a written memo with a recommendation.
+Spikes *can* be swarmed if the deliverable is a written memo with a recommendation. A bead whose
+description contains "figure out whether…" is a design question, not a worker task: ask the user now or
+make it a `spike` (or run `/skill:grill-design` if the design itself is unsettled).
+
+**Fix lies in the graph before waving.** If B practically needs A's output but `bd ready` shows both,
+`bd dep add <B> --blocked-by <A>` (echo it first). Parallel dispatch off an untruthful ready-queue is how
+workers collide. Do not add fake edges "to be safe" — that serialises work that could run in parallel.
 
 ## 3. Wave
 
@@ -53,6 +59,18 @@ Sanity: 3–6 workers per wave. More than that and the orchestrator's merge/revi
 bottleneck; fewer and the setup overhead dominates.
 
 ## 4. Research once, write it down
+
+First persist the handoff contract **on the bead**, in beads' native fields, so it survives `/tmp` and
+sessions and `swarm-run` can regenerate a brief from `bd show` alone:
+
+```bash
+bd update <id> \
+  --acceptance "<mechanically checkable: the command(s) and expected result>" \
+  --design "Read first: <paths/bead ids>. Write-set: <paths/globs this bead may create/modify>. Must not touch: <paths>."
+```
+
+Write-set is mandatory and concrete (paths, not "the backend"); it is the input to wave validation.
+Then expand into the files below.
 
 For each worker, gather what a competent engineer would look up before starting, and put it in the
 files below. Aim: the worker's first tool call is an edit or a targeted read, not `ls`/`bd ready`.
