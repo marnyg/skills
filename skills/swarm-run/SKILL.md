@@ -112,7 +112,13 @@ they cut from the updated `main`.
    once (domain-model sync, handoff, focus, ADR prompts). Open questions → `bd create … -l pi,thread`
    (echo the command first). Broken windows → surface to the user per the usual rule.
 2. Repo quality gates (render, tests, lint).
-3. `bd dolt push && git pull --rebase && git push` — work is not done until pushed.
+3. `git pull --ff-only && git push && bd dolt push` — work is not done until pushed. **Not**
+   `git pull --rebase`: it flattens your `--no-ff` merge commits and orphans the shas in your bead
+   notes. If a rebase is unavoidable use `--rebase=merges`.
+   If the git remote needs a token no helper provides (e.g. Azure DevOps with only `az login`),
+   `TOKEN=$(az account get-access-token --resource 499b84ac-1321-427f-aa17-267ca6975798 --query accessToken -o tsv)`
+   then `git -c http.extraHeader="Authorization: Bearer $TOKEN" push`, and for dolt
+   `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.extraHeader GIT_CONFIG_VALUE_0="Authorization: Bearer $TOKEN" bd dolt push`.
 4. Final state: `herdr agent list` has no swarm agents; `git worktree list` is just `main`;
    `git branch --list 'swarm/*'` is empty; `/tmp/swarm/*.md` reports kept (bead notes point at them).
 
