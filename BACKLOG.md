@@ -61,7 +61,7 @@ Components:
 
 Shipped to `skills/grill-me/`. Refined version of the original `~/.claude/skills/grill-me/skill.md` with: tighter mode-disambiguation rule (default to context, ask rarely), explicit exit criteria per mode, anti-patterns section, lazy-vs-genuine-uncertainty distinction, mode-transition protocol, cross-reference to `grill-design` as sibling. Filename now `SKILL.md` (spec-compliant).
 
-**Plumbing:** the original at `~/.claude/skills/grill-me/skill.md` is now stale. Decide: symlink to this repo, point pi settings at this repo's `skills/` dir, or just delete the old one and rely on this repo being discovered. Workshop notes preserved below.
+**Plumbing (resolved):** pi loads this repo as a package (`git:github.com/marnyg/skills` in pi settings), so no copy under `~/.claude/skills/` is needed. Workshop notes preserved below.
 
 ## 📝 grill-me (workshop notes)
 
@@ -101,6 +101,16 @@ Imported from [nrdxp/predicate](https://github.com/nrdxp/predicate) with minimal
 Edits from upstream: dropped non-standard `trigger:` frontmatter field, expanded descriptions with invocation phrases, repointed sibling cross-references from `/hickey` to `/skill:hickey`, dropped `engineering.md` §8.1 reference (predicate-internal). Attribution preserved.
 
 **Bonus follow-up TODO:** retrofit the Self-Verification Checklist + Premature Closure Phrases technique into our existing skills (`docs-update`, `grill-design`, `grill-me`, possibly `docs-scaffold`). Each is high-leverage for catching agent rationalization.
+
+---
+
+## ✅ swarm-prep + swarm-run + swarm-worker
+
+Shipped to `skills/swarm-prep/`, `skills/swarm-run/`, and `skills/swarm-worker/`. The recipe for one multi-agent topology: parallel workers in waves over a prepared plan. Prep grooms beads into `/tmp/swarm/plan.md` plus one brief and context pack per worker (research once), run orchestrates, and each worker follows the worker contract.
+
+History: started as `orchestrate` + `plan-lanes` on herdr worktrees with beads as the shared board; those two were absorbed and removed. Now on rex (panes plus plain git worktrees), with the brief and the report as the only channel to workers. Beads is the orchestrator's own memory, and workers never touch it. This follows the "Multi-agent work (rex)" section of the appended system prompt in the nixos repo, which leaves the topology to the agent.
+
+**Not yet done:** an end-to-end run with a real worker on rex.
 
 ## Workshop order (proposed)
 
