@@ -149,10 +149,8 @@ they cut from the updated `main`.
 3. `git pull --ff-only && git push && bd dolt push` — work is not done until pushed. **Not**
    `git pull --rebase`: it flattens your `--no-ff` merge commits and orphans the shas in your bead
    notes. If a rebase is unavoidable use `--rebase=merges`.
-   If the git remote needs a token no helper provides (e.g. Azure DevOps with only `az login`),
-   `TOKEN=$(az account get-access-token --resource 499b84ac-1321-427f-aa17-267ca6975798 --query accessToken -o tsv)`
-   then `git -c http.extraHeader="Authorization: Bearer $TOKEN" push`, and for dolt
-   `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.extraHeader GIT_CONFIG_VALUE_0="Authorization: Bearer $TOKEN" bd dolt push`.
+   If the push fails because no credential helper has a token for the remote, check the repo's own
+   notes first, then `push-auth.md` next to this file.
 4. Final state: the listing from §1 shows no `swarm-*` panes; `git worktree list` is just `main`;
    `git branch --list 'swarm/*'` is empty; `/tmp/swarm/*.md` reports kept (bead notes point at them).
    Everything removed here is something you created. Ask before removing anything else.
